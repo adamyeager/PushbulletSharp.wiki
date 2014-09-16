@@ -1,10 +1,10 @@
-#### CreateContactRequest
-    public string name { get; set; }
-    public string email { get; set; }
+##### CreateContactRequest
+- **name** `string`
+- **email** `string`
 
-#### UpdateContactRequest
-    public string contact_iden { get; set; }
-    public string name { get; set; }
+##### UpdateContactRequest
+- **contact_iden** `string`
+- **name** `string`
 
-#### DeleteContactRequest
-    public string contact_iden { get; set; }
+##### DeleteContactRequest
+- **contact_iden** `string`
