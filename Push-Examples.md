@@ -1,3 +1,5 @@
+For detailed information on the request objects used below, check out the [Push Request Objects](https://github.com/adamyeager/PushbulletSharp/wiki/Push-Request-Objects) wiki page.
+
 #### Pushing a Note Example
 
 	PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
