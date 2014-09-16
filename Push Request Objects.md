@@ -1,38 +1,38 @@
 #### PushNoteRequest
-    public string device_iden { get; set; }
-    public string email { get; set; }
-    public string type { get; protected set; }
-    public string title { get; set; }
-    public string body { get; set; }
+- **device_iden** `string`
+- **email** `string`
+- **type** `string`
+- **title** `string`
+- **body** `string`
 
 #### PushListRequest
-    public string device_iden { get; set; }
-    public string email { get; set; }
-    public string type { get; protected set; }
-    public string title { get; set; }
-    public List<string> items { get; set; }
+- **device_iden** `string`
+- **email** `string`
+- **type** `string`
+- **title** `string`
+- **items** `List<string>`
 
 #### PushAddressRequest
-    public string device_iden { get; set; }
-    public string email { get; set; }
-    public string type { get; protected set; }
-    public string name { get; set; }
-    public string address { get; set; }
+- **device_iden** `string`
+- **email** `string`
+- **type** `string`
+- **name** `string`
+- **address** `string`
 
 #### PushLinkRequest
-    public string device_iden { get; set; }
-    public string email { get; set; }
-    public string type { get; protected set; }
-    public string title { get; set; }
-    public string url { get; set; }
-    public string body { get; set; }
+- **device_iden** `string`
+- **email** `string`
+- **type** `string`
+- **title** `string`
+- **url** `string`
+- **body** `string`
 
 #### PushFileRequest
-    public string device_iden { get; set; }
-    public string email { get; set; }
-    public string type { get; protected set; }
-    public string file_name { get; set; }
-    public string file_type { get; set; }
-    public string file_path { get; set; }
-    public string file_url { get; set; }
-    public string body { get; set; }
+- **device_iden** `string`
+- **email** `string`
+- **type** `string`
+- **file_name** `string`
+- **file_type** `string`
+- **file_path** `string`
+- **file_url** `string`
+- **body** `string`
