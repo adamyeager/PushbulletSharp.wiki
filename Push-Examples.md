@@ -1,7 +1,8 @@
 For detailed information on the request objects used below, check out the [Push Request Objects](https://github.com/adamyeager/PushbulletSharp/wiki/Push-Request-Objects) wiki page.
 
-#### Pushing a Note Example
+All of the Push methods returns a PushResponse which is documented on the [Response Objects page](https://github.com/adamyeager/PushbulletSharp/wiki/Response-Objects).
 
+#### Pushing a Note Example
 	PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
 	
 	//If you don't know your device_iden, you can always query your devices
