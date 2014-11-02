@@ -97,7 +97,6 @@ All of the Push methods returns a PushResponse which is documented on the [Respo
     var devices = Client.CurrentUsersDevices();
 
     var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
-    Assert.IsNotNull(device, "Could not find the device specified.");
 
     using(var fileStream = new FileStream(@"c:\daftpunk.png", FileMode.Open, FileAccess.Read, FileShare.Read))
     {
