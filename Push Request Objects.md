@@ -33,6 +33,6 @@
 - **type** `string`
 - **file_name** `string`
 - **file_type** `string`
-- **file_path** `string`
+- **file_stream** `Stream`
 - **file_url** `string`
 - **body** `string`
