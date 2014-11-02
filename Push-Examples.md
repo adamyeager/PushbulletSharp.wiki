@@ -94,20 +94,21 @@ All of the Push methods returns a PushResponse which is documented on the [Respo
 	PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
 	
 	//If you don't know your device_iden, you can always query your devices
-    var devices = Client.CurrentUsersActiveDevices();
+        var devices = Client.CurrentUsersDevices();
 
-    var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
+        var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
+        Assert.IsNotNull(device, "Could not find the device specified.");
 
-    if (device != null)
-    {
-        PushFileRequest request = new PushFileRequest()
+        using(var fileStream = new FileStream(@"c:\daftpunk.png", FileMode.Open, FileAccess.Read, FileShare.Read))
         {
-            device_iden = device.iden,
-            file_name = "daftpunk.png",
-            file_type = "image/png",
-            file_path = @"C:\daftpunk.png",
-            body = "Work It Harder\r\nMake It Better\r\nDo It Faster"
-        };
-
-        var response = Client.PushFile(request);
-    }
+            PushFileRequest request = new PushFileRequest()
+            {
+                device_iden = device.iden,
+                file_name = "daftpunk.png",
+                file_type = "image/png",
+                file_stream = fileStream,
+                body = "Work It Harder\r\nMake It Better\r\nDo It Faster"
+            };
+            
+            var response = Client.PushFile(request);
+        }
