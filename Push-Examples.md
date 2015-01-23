@@ -3,6 +3,8 @@ For detailed information on the request objects used below, check out the [Push 
 All of the Push methods returns a PushResponse which is documented on the [Response Objects page](https://github.com/adamyeager/PushbulletSharp/wiki/Response-Objects).
 
 #### Pushing a Note Example
+You can push to a single client if you know the `device_iden`.
+
 	PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
 	
 	//If you don't know your device_iden, you can always query your devices
@@ -20,6 +22,24 @@ All of the Push methods returns a PushResponse which is documented on the [Respo
     	};
 	
     	PushResponse response = client.PushNote(reqeust);
+	}
+
+Alternatively you can always push to all devices for the account by using an email address instead of a specific `device_iden` (this is not specific to just pushing notes; it'll work for all push types).
+
+	PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
+	
+	var currentUserInformation = Client.CurrentUsersInformation();
+	
+	if (currentUserInformation != null)
+	{
+    	    PushNoteRequest reqeust = new PushNoteRequest()
+	    {
+    	        email = currentUserInformation.email,
+    	        title = "hello world",
+    	        body = "This is a test from my C# wrapper."
+    	    };
+	    
+    	    PushResponse response = client.PushNote(reqeust);
 	}
 
 #### Pushing a List Example
