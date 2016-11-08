@@ -4,10 +4,10 @@ If you are using encryption you'll want to construct your PushbulletSharp Client
 
 ### Creating a PushbulletSharp Client that supports End-to-End Encryption
 The encryption password is the password the user inputs on their devices.
-
-	string ApiKey = "--YOURKEYGOESHERE--";
-	var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
-
+```csharp
+string ApiKey = "--YOURKEYGOESHERE--";
+var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
+```
 ### Sending a SMS Text Message
 Sending a SMS text message requires using the SMSEphemeral object provided by PushbulletSharp (PushbulletSharp.Models.Requests.Ephemerals.SMSEphemeral). It's properties are as follows:
 
@@ -22,21 +22,23 @@ To send the ephemeral, use the client's `PushEphemeral` method. It's method sign
 
 Here's an example of sending a SMS Ephemeral:
 
-	string ApiKey = "--YOURKEYGOESHERE--";
-	var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
-	
-	var currentUser = Client.CurrentUsersInformation();
-	var userDevices = Client.CurrentUsersDevices(true);
-	var smsDevice= userDevices.Devices.Where(o => o.HasSMS).FirstOrDefault();
-	
-	SMSEphemeral smsRequest = new SMSEphemeral()
-	{
-		ConversationIden = "+1 303 555 1212",
-		Message = "Hello from PushbulletSharp!",
-		SourceUserIden = currentUser.Iden,
-		TargetDeviceIden = smsDevice.Iden
-	};
-	var result = Client.PushEphemeral(smsRequest, true);
+```csharp
+string ApiKey = "--YOURKEYGOESHERE--";
+var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
+
+var currentUser = Client.CurrentUsersInformation();
+var userDevices = Client.CurrentUsersDevices(true);
+var smsDevice= userDevices.Devices.Where(o => o.HasSMS).FirstOrDefault();
+
+SMSEphemeral smsRequest = new SMSEphemeral()
+{
+	ConversationIden = "+1 303 555 1212",
+	Message = "Hello from PushbulletSharp!",
+	SourceUserIden = currentUser.Iden,
+	TargetDeviceIden = smsDevice.Iden
+};
+var result = Client.PushEphemeral(smsRequest, true);
+```
 
 ### Sending a Notification
 Notifications use the NotificationEphemeral object (PushbulletSharp.Models.Requests.Ephemerals.NotificationEphemeral). It's properties are as follows:
@@ -59,25 +61,29 @@ I recommend installing the Pushbullet software onto your desktop and then updati
 
 Here's an example of sending a Notification Ephemeral:
 
-	string ApiKey = "--YOURKEYGOESHERE--";
-	var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
-	
-	var currentUser = Client.CurrentUsersInformation();
-	var userDevices = Client.CurrentUsersDevices(true);
-	var firstActiveDevice= userDevices.Devices.FirstOrDefault();
+```csharp
 
-	NotificationEphemeral notificationRequest = new NotificationEphemeral()
-	{
-		Title = "Notification Test",
-		Body = "This is a notification from PushBulletSharp!",
-		Dismissable = true,
-		HasRoot = false,
-		NotificationId = "123456789",
-		NotificationTag = null,
-		SourceDeviceIden = firstActiveDevice.Iden,
-		SourceUserIden = currentUser.Iden
-	};
-	var result = Client.PushEphemeral(notificationRequest, true);
+string ApiKey = "--YOURKEYGOESHERE--";
+var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
+
+var currentUser = Client.CurrentUsersInformation();
+var userDevices = Client.CurrentUsersDevices(true);
+var firstActiveDevice= userDevices.Devices.FirstOrDefault();
+
+NotificationEphemeral notificationRequest = new NotificationEphemeral()
+{
+  Title = "Notification Test",
+  Body = "This is a notification from PushBulletSharp!",
+  Dismissable = true,
+  HasRoot = false,
+  NotificationId = "123456789",
+  NotificationTag = null,
+  SourceDeviceIden = firstActiveDevice.Iden,
+  SourceUserIden = currentUser.Iden
+};
+var result = Client.PushEphemeral(notificationRequest, true);
+
+```
 
 ### Dismissing a Notification
 Dismissing a notification requires the use of the DismissalEphemeral request object (PushbulletSharp.Models.Requests.Ephemerals.DismissalEphemeral). It's properties are as follows:
@@ -90,18 +96,20 @@ Dismissing a notification requires the use of the DismissalEphemeral request obj
 
 Here's an example of sending a DismissalEphemeral (using the same NotificationId & SourceUserIden used in the previous example):
 
-	string ApiKey = "--YOURKEYGOESHERE--";
-	var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
-	
-	var currentUser = Client.CurrentUsersInformation();
+```csharp
+string ApiKey = "--YOURKEYGOESHERE--";
+var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
 
-	DismissalEphemeral dismissalRequest = new DismissalEphemeral()
-	{
-		NotificationId = "123456789",
-		NotificationTag = null,
-		SourceUserIden = CurrentUser.Iden
-	};
-	var result = Client.PushEphemeral(dismissalRequest, true);
+var currentUser = Client.CurrentUsersInformation();
+
+DismissalEphemeral dismissalRequest = new DismissalEphemeral()
+{
+  NotificationId = "123456789",
+  NotificationTag = null,
+  SourceUserIden = CurrentUser.Iden
+};
+var result = Client.PushEphemeral(dismissalRequest, true);
+```
 
 ### Universal Copy / Paste
 Universal Copy/Paste is really cool and easy to utilize. To send this kind of ephemeral, use the UniversalCopyPasteEphemeral request object (PushbulletSharp.Models.Requests.Ephemerals.UniversalCopyPasteEphemeral). It's properties are as follows:
@@ -113,17 +121,19 @@ Universal Copy/Paste is really cool and easy to utilize. To send this kind of ep
 
 Here's an example of sending a Universal Copy/Paste Ephemeral:
 
-	string ApiKey = "--YOURKEYGOESHERE--";
-	var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
-	
-	var currentUser = Client.CurrentUsersInformation();
-	var userDevices = Client.CurrentUsersDevices(true);
-	var firstActiveDevice= userDevices.Devices.FirstOrDefault();
+```csharp
+string ApiKey = "--YOURKEYGOESHERE--";
+var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
 
-	UniversalCopyPasteEphemeral ucpRequest = new UniversalCopyPasteEphemeral()
-	{
-		Body = "https://www.nuget.org/packages/PushBulletSharp",
-		SourceDeviceIden = firstActiveDevice.Iden,
-		SourceUserIden = currentUser.Iden
-	};
-	var result = Client.PushEphemeral(ucpRequest, true);
+var currentUser = Client.CurrentUsersInformation();
+var userDevices = Client.CurrentUsersDevices(true);
+var firstActiveDevice= userDevices.Devices.FirstOrDefault();
+
+UniversalCopyPasteEphemeral ucpRequest = new UniversalCopyPasteEphemeral()
+{
+  Body = "https://www.nuget.org/packages/PushBulletSharp",
+  SourceDeviceIden = firstActiveDevice.Iden,
+  SourceUserIden = currentUser.Iden
+};
+var result = Client.PushEphemeral(ucpRequest, true);
+```
