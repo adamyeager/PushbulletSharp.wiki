@@ -38,3 +38,42 @@ Here's an example of sending a SMS Ephemeral:
 	};
 	var result = Client.PushEphemeral(smsRequest, true);
 
+### Sending a Notification
+Notifications use the NotificationEphemeral object (PushbulletSharp.Models.Requests.Ephemerals.NotificationEphemeral). It's properties are as follows:
+
+* `Type` - The API requires this to be set to `mirror`. _PushbulletSharp automatically sets this field to that when initializing the object._
+* `PackageName` - The package that made the notification, used when updating/dismissing an existing notification. _PushbulletSharp automatically sets this field to `com.pushbullet.android`_
+* `ApplicationName` - The name of the application that created the notification. _PushbulletSharp automatically sets this to `PushbulletSharp`_
+* `ClientVersion` - The client version of the app sending this message. _PushbulletSharp automatically sets this to `3`_
+* `NotificationId` - The id of the notification, used when updating/dismissing an existing notification.
+* `NotificationTag` - The tag of the notification, used when updating/dismissing an existing notification.
+* `Icon` - Base64-encoded JPEG image to use as the icon of the push.
+* `SourceUserIden` - The user iden of the user sending this message.
+* `SourceDeviceIden` - The iden of the device sending this message.
+* `HasRoot` - The phone is rooted.
+* `Title` - The title of the notification.
+* `Body` - The body of the notification.
+* `Dismissable` - True if the notification can be dismissed.
+
+Here's an example of sending a Notification Ephemeral:
+
+	string ApiKey = "--YOURKEYGOESHERE--";
+	var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
+	
+	var currentUser = Client.CurrentUsersInformation();
+	var userDevices = Client.CurrentUsersDevices(true);
+	var firstActiveDevice= userDevices.Devices.FirstOrDefault();
+
+	NotificationEphemeral notificationRequest = new NotificationEphemeral()
+	{
+		Title = "Notification Test",
+		Body = "This is a notification from PushBulletSharp!",
+		Dismissable = true,
+		HasRoot = false,
+		NotificationId = "123456789",
+		NotificationTag = null,
+		SourceDeviceIden = firstActiveDevice.Iden,
+		SourceUserIden = currentUser.Iden
+	};
+	var result = Client.PushEphemeral(notificationRequest, true);
+
