@@ -100,3 +100,28 @@ Here's an example of sending a DismissalEphemeral (using the same NotificationId
 		SourceUserIden = CurrentUser.Iden
 	};
 	var result = Client.PushEphemeral(dismissalRequest, true);
+
+### Universal Copy / Paste
+Universal Copy/Paste is really cool and easy to utilize. To send this kind of ephemeral, use the UniversalCopyPasteEphemeral request object (PushbulletSharp.Models.Requests.Ephemerals.UniversalCopyPasteEphemeral). It's properties are as follows:
+
+* `Type` - The type is `clip` _PushbulletSharp automatically sets this value to `clip`_
+* `SourceUserIden` - The iden of the user sending this message.
+* `SourceDeviceIden` - The iden of the device sending this message.
+* `Body` - The text to copy to the clipboard.
+
+Here's an example of sending a Universal Copy/Paste Ephemeral:
+
+	string ApiKey = "--YOURKEYGOESHERE--";
+	var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
+	
+	var currentUser = Client.CurrentUsersInformation();
+	var userDevices = Client.CurrentUsersDevices(true);
+	var firstActiveDevice= userDevices.Devices.FirstOrDefault();
+
+	UniversalCopyPasteEphemeral ucpRequest = new UniversalCopyPasteEphemeral()
+	{
+		Body = "https://www.nuget.org/packages/PushBulletSharp",
+		SourceDeviceIden = firstActiveDevice.Iden,
+		SourceUserIden = currentUser.Iden
+	};
+	var result = Client.PushEphemeral(ucpRequest, true);
