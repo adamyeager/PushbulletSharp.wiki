@@ -55,6 +55,8 @@ Notifications use the NotificationEphemeral object (PushbulletSharp.Models.Reque
 * `Body` - The body of the notification.
 * `Dismissable` - True if the notification can be dismissed.
 
+I recommend installing the Pushbullet software onto your desktop and then updating this example to target your desktop's software. As you run it you'll see the notification pop up. If you create a dismissal ephemeral outlined under this section, you can send that too and watch the notification go away without you having to click the "Dismiss" button.
+
 Here's an example of sending a Notification Ephemeral:
 
 	string ApiKey = "--YOURKEYGOESHERE--";
