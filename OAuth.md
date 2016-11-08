@@ -12,20 +12,22 @@ To push notifications to a user using their access token, construct a Pushbullet
 
 An example of doing this can be found in the Tests project in the OAuthTests unit test class.
 
-    Models.Requests.OAuthTokenRequest request = new Models.Requests.OAuthTokenRequest()
-    {
-        client_id = "--YOUR APP CLIENT ID--",
-        client_secret = "--YOUR APP CLIENT SECRET--",
-        code = "--USER CODE FROM REDIRECT--"
-    };
-    
-    var result = Client.RequestToken(request);
-    
-    Client.AccessToken = result.access_token;
-    var oauthUserInformation = Client.CurrentUsersInformation();
-    var oauthTestPushResults = Client.PushNote(new Models.Requests.PushNoteRequest()
-    {
-        title = "OAuth Push Test",
-        body = "This is a test push using OAuth!",
-        email = oauthUserInformation.email
-    });
+```csharp
+Models.Requests.OAuthTokenRequest request = new Models.Requests.OAuthTokenRequest()
+{
+    client_id = "--YOUR APP CLIENT ID--",
+    client_secret = "--YOUR APP CLIENT SECRET--",
+    code = "--USER CODE FROM REDIRECT--"
+};
+
+var result = Client.RequestToken(request);
+
+Client.AccessToken = result.access_token;
+var oauthUserInformation = Client.CurrentUsersInformation();
+var oauthTestPushResults = Client.PushNote(new Models.Requests.PushNoteRequest()
+{
+    title = "OAuth Push Test",
+    body = "This is a test push using OAuth!",
+    email = oauthUserInformation.email
+});
+```
