@@ -77,3 +77,26 @@ Here's an example of sending a Notification Ephemeral:
 	};
 	var result = Client.PushEphemeral(notificationRequest, true);
 
+### Dismissing a Notification
+Dismissing a notification requires the use of the DismissalEphemeral request object (PushbulletSharp.Models.Requests.Ephemerals.DismissalEphemeral). It's properties are as follows:
+
+* `Type` - Dismissals are type of `dismissal`. _PushbulletSharp automatically sets this property to `dismissal`_
+* `PackageName` - Set to the `PackageName` field from the mirrored notification. _PushbulletSharp automatically sets this property to `com.pushbullet.android` because it does that for the NotficationEphemeral request object.
+* `SourceUserIden` - Set to the `SourceUserIden` field from the mirrored notification.
+* `NotificationId` - Set to the `NotificationId` field from the mirrored notification.
+* `NotificationTag` - Set to the `NotificationTag` field from the mirrored notification.
+
+Here's an example of sending a DismissalEphemeral (using the same NotificationId & SourceUserIden used in the previous example):
+
+	string ApiKey = "--YOURKEYGOESHERE--";
+	var Client = new PushbulletClient(ApiKey, "--YOUR-ENCRYPTION-PASSWORD--", TimeZoneInfo.Local);
+	
+	var currentUser = Client.CurrentUsersInformation();
+
+	DismissalEphemeral dismissalRequest = new DismissalEphemeral()
+	{
+		NotificationId = "123456789",
+		NotificationTag = null,
+		SourceUserIden = CurrentUser.Iden
+	};
+	var result = Client.PushEphemeral(dismissalRequest, true);
