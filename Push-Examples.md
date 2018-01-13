@@ -15,14 +15,14 @@ var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefaul
 
 if (device != null)
 {
-    PushNoteRequest reqeust = new PushNoteRequest()
+    PushNoteRequest request = new PushNoteRequest
     {
-        device_iden = device.iden,
-        title = "hello world",
-        body = "This is a test from my C# wrapper."
+        DeviceIden = device.iden,
+        Title = "hello world",
+        Body = "This is a test from my C# wrapper."
     };
 
-    PushResponse response = client.PushNote(reqeust);
+    PushResponse response = client.PushNote(request);
 }
 ```
 
@@ -31,18 +31,18 @@ Alternatively you can always push to all devices for the account by using an ema
 ```csharp
 PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
 
-var currentUserInformation = Client.CurrentUsersInformation();
+var currentUserInformation = client.CurrentUsersInformation();
 
 if (currentUserInformation != null)
 {
-        PushNoteRequest reqeust = new PushNoteRequest()
-    {
-            email = currentUserInformation.email,
-            title = "hello world",
-            body = "This is a test from my C# wrapper."
+        PushNoteRequest request = new PushNoteRequest
+        {
+            Email = currentUserInformation.Email,
+            Title = "hello world",
+            Body = "This is a test from my C# wrapper."
         };
     
-        PushResponse response = client.PushNote(reqeust);
+        PushResponse response = client.PushNote(request);
 }
 ```
 
@@ -52,23 +52,23 @@ if (currentUserInformation != null)
 PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
 
 //If you don't know your device_iden, you can always query your devices
-  var devices = Client.CurrentUsersActiveDevices();
+  var devices = client.CurrentUsersActiveDevices();
 
   var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
 
   if (device != null)
   {
-      PushListRequest reqeust = new PushListRequest()
+      PushListRequest request = new PushListRequest
       {
-          device_iden = device.iden,
-          title = "Shopping List"
+          DeviceIden = device.iden,
+          Title = "Shopping List"
       };
 
-      reqeust.items.Add("Milk");
-      reqeust.items.Add("Bread");
-      reqeust.items.Add("Chicken");
+      request.items.Add("Milk");
+      request.items.Add("Bread");
+      request.items.Add("Chicken");
 
-      PushResponse response = Client.PushList(reqeust);
+      PushResponse response = Client.PushList(request);
   }
 ```
 
@@ -78,20 +78,20 @@ PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
 PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
 
 //If you don't know your device_iden, you can always query your devices
-var devices = Client.CurrentUsersActiveDevices();
+var devices = client.CurrentUsersActiveDevices();
 
   var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
 
   if (device != null)
   {
-      PushAddressRequest reqeust = new PushAddressRequest()
+      PushAddressRequest request = new PushAddressRequest
       {
           device_iden = device.iden,
           name = "Apple Incorporated",
           address = "1 Infinite Loop, Cupertino, CA 95014"
       };
 
-      PushResponse response = Client.PushAddress(reqeust);
+      PushResponse response = Client.PushAddress(request);
   }
 ```
 
@@ -101,13 +101,13 @@ var devices = Client.CurrentUsersActiveDevices();
 PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
 
 //If you don't know your device_iden, you can always query your devices
-  var devices = Client.CurrentUsersActiveDevices();
+  var devices = client.CurrentUsersActiveDevices();
 
   var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
 
   if (device != null)
   {
-      PushLinkRequest reqeust = new PushLinkRequest()
+      PushLinkRequest request = new PushLinkRequest
       {
           device_iden = device.iden,
           title = "Google",
@@ -115,7 +115,7 @@ PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
           body = "Search the internet."
       };
 
-      PushResponse response = Client.PushLink(reqeust);
+      PushResponse response = client.PushLink(request);
   }
 ```
 
@@ -131,7 +131,7 @@ var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefaul
 
 using(var fileStream = new FileStream(@"c:\daftpunk.png", FileMode.Open, FileAccess.Read, FileShare.Read))
 {
-    PushFileRequest request = new PushFileRequest()
+    PushFileRequest request = new PushFileRequest
     {
         device_iden = device.iden,
         file_name = "daftpunk.png",
@@ -140,6 +140,6 @@ using(var fileStream = new FileStream(@"c:\daftpunk.png", FileMode.Open, FileAcc
         body = "Work It Harder\r\nMake It Better\r\nDo It Faster"
     };
         
-    var response = Client.PushFile(request);
+    var response = client.PushFile(request);
 }
 ```
