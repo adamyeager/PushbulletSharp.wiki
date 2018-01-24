@@ -46,55 +46,6 @@ if (currentUserInformation != null)
 }
 ```
 
-#### Pushing a List Example
-
-```csharp
-PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
-
-//If you don't know your device_iden, you can always query your devices
-  var devices = client.CurrentUsersActiveDevices();
-
-  var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
-
-  if (device != null)
-  {
-      PushListRequest request = new PushListRequest
-      {
-          DeviceIden = device.iden,
-          Title = "Shopping List"
-      };
-
-      request.items.Add("Milk");
-      request.items.Add("Bread");
-      request.items.Add("Chicken");
-
-      PushResponse response = Client.PushList(request);
-  }
-```
-
-#### Pushing an Address Example
-
-```csharp
-PushbulletClient client = new PushbulletClient("--YOURAPIKEY--");
-
-//If you don't know your device_iden, you can always query your devices
-var devices = client.CurrentUsersActiveDevices();
-
-  var device = devices.Devices.Where(o => o.manufacturer == "Apple").FirstOrDefault();
-
-  if (device != null)
-  {
-      PushAddressRequest request = new PushAddressRequest
-      {
-          device_iden = device.iden,
-          name = "Apple Incorporated",
-          address = "1 Infinite Loop, Cupertino, CA 95014"
-      };
-
-      PushResponse response = Client.PushAddress(request);
-  }
-```
-
 #### Pushing a Link Example
 
 ```csharp
