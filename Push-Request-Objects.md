@@ -5,20 +5,6 @@
 - **title** `string`
 - **body** `string`
 
-#### PushListRequest
-- **device_iden** `string`
-- **email** `string`
-- **type** `string`
-- **title** `string`
-- **items** `List<string>`
-
-#### PushAddressRequest
-- **device_iden** `string`
-- **email** `string`
-- **type** `string`
-- **name** `string`
-- **address** `string`
-
 #### PushLinkRequest
 - **device_iden** `string`
 - **email** `string`
