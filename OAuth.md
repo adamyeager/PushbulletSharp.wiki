@@ -6,9 +6,9 @@ Once you've setup a client, you should see on the client page a link to test you
 
 The `OAuthTokenRequest` object has four properties: grant_type, client_id, client_secret, & code. By default, according to PushBullet's API documentation, grant_type should be set to "authorization_code". For this reason, the contructor of the `OAuthTokenRequest` object sets the grant_type to "authorization_code". So when you create an instance of `OAuthTokenRequest`, all you need to set is the client_id, client_secret, & code. The client_id and client_secret are things you should already have from the create client page. The code is what you will get from the URL on the redirect page when a user authorizes your application.
 
-Once you have that code, create an instance of the `OAuthTokenRequest` object with the code, client_id, and client_secret and use the method `RequestToken` on the PushbulletClient. If everything goes well, you will get a `OAuthTokenResponse` which will include token_type and access_token. The token_type will be `Bearer` and the access_token is what you'll want to store for your authenticated user as the token you can use to push notifications to them from your application.
+Once you have that code, create an instance of the `OAuthTokenRequest` object with the code, client_id, and client_secret and use the method `RequestToken` on the PushBulletClient. If everything goes well, you will get a `OAuthTokenResponse` which will include token_type and access_token. The token_type will be `Bearer` and the access_token is what you'll want to store for your authenticated user as the token you can use to push notifications to them from your application.
 
-To push notifications to a user using their access token, construct a PushbulletClient object with their access token as the access token. If you already have a PushbulletClient object created, you can change the access token by accessing the PushbulletClient.AccessToken property.
+To push notifications to a user using their access token, construct a PushBulletClient object with their access token as the access token. If you already have a PushBulletClient object created, you can change the access token by accessing the PushBulletClient.AccessToken property.
 
 An example of doing this can be found in the Tests project in the OAuthTests unit test class.
 
